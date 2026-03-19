@@ -3,10 +3,12 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import axios from "axios";
+import { Id } from "../../../convex/_generated/dataModel";
 
 interface UploadedFile {
     ufsUrl: string;
     name: string;
+    fileId?: Id<"files">;
 }
 
 interface TranscriptionResponse {
@@ -69,6 +71,7 @@ export default function TranscriptionPage() {
             const response = await axios.post<TranscriptionResponse>("/api/transcribe", {
                 url: uploadedFile.ufsUrl,
                 language,
+                fileId: uploadedFile.fileId, // sent to server so route.ts can call Convex mutation
             });
 
             const text = response.data.transcription;
@@ -81,6 +84,8 @@ export default function TranscriptionPage() {
                     fileName: uploadedFile.name,
                 })
             );
+
+            // Convex mutation is called server-side in route.ts
         } catch (err) {
             const message = axios.isAxiosError<ApiError>(err)
                 ? err.response?.data?.error || "Transcription failed"

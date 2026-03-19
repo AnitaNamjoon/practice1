@@ -3,6 +3,10 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { UploadDropzone } from "@/utils/uploadthing";
+import { ConvexHttpClient } from "convex/browser";
+
+const convex = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
+import { api } from "../../../convex/_generated/api";
 
 export default function UploadPage() {
   const router = useRouter();
@@ -22,14 +26,33 @@ export default function UploadPage() {
           label: { marginBottom: "8px" },
           button: { marginTop: "8px" },
         }}
-        onClientUploadComplete={(res) => {
+        onClientUploadComplete={async (res) => {
           if (res?.[0]) {
-            // Save uploaded file info and go to transcription page
-            sessionStorage.setItem(
-              "uploadedFile",
-              JSON.stringify({ ufsUrl: res[0].ufsUrl, name: res[0].name })
-            );
-            router.push("/transcription");
+            const file = res[0];
+            try {
+              // Save the file info to Convex database
+              const fileId = await convex.mutation(api.files.saveFile, {
+                name: file.name,
+                url: file.url,
+                ufsUrl: file.ufsUrl,
+                size: file.size,
+                contentType: file.type ?? "audio/*",
+              });
+
+              // Pass both file info and Convex ID to transcription page
+              sessionStorage.setItem(
+                "uploadedFile",
+                JSON.stringify({
+                  ufsUrl: file.ufsUrl,
+                  name: file.name,
+                  fileId: fileId,
+                })
+              );
+              router.push("/transcription");
+            } catch (err) {
+              console.error("Failed to save file to database:", err);
+              setError("File uploaded but failed to save to database.");
+            }
           }
         }}
         onUploadError={(uploadError: Error) => {

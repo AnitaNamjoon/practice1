@@ -11,6 +11,9 @@
 
 import { NextRequest, NextResponse } from "next/server"; // They come from Next.js, it handles HTTP requests and send responses
 import { AssemblyAI } from "assemblyai";
+import { ConvexHttpClient } from "convex/browser";
+import { api } from "../../../../convex/_generated/api";
+import { Id } from "../../../../convex/_generated/dataModel";
 
 interface TranscriptionResponse {
   url: string;
@@ -20,7 +23,7 @@ interface TranscriptionResponse {
 
 export async function POST(req: NextRequest): Promise<NextResponse<TranscriptionResponse | { error: string; }>> {
   try { //error handling 
-    const { url, language } = await req.json();
+    const { url, language, fileId } = await req.json();
 
     if (!url || typeof url !== "string") {
       return NextResponse.json({ error: "Valid audio URL is required" }, { status: 400 });
@@ -69,11 +72,33 @@ export async function POST(req: NextRequest): Promise<NextResponse<Transcription
     }
 
 
-    console.log(transcript) // mutation from convex
+    // mutation from convex
+    let convexResult = "skipped_no_fileId";
+    let mutationErrors = null;
+
+    if (fileId) {
+      try {
+        const convex = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
+        await convex.mutation(api.files.updateTranscription, {
+          fileId: fileId as Id<"files">,
+          transcription: transcription,
+        });
+        convexResult = "success";
+      } catch (err: any) {
+        console.error("Mutation failed:", err);
+        convexResult = "failed";
+        mutationErrors = err.message || String(err);
+      }
+    }
 
     return NextResponse.json({
       url: cleanUrl,
       transcription: transcription,
+      debug: {
+        fileId_received: !!fileId,
+        convexResult,
+        mutationErrors
+      }
     });
   } catch (error) {
     console.error("[/api/transcribe] Error:", error);
