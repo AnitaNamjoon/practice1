@@ -33,7 +33,7 @@ export default function UploadPage() {
               // Save the file info to Convex database
               const fileId = await convex.mutation(api.files.saveFile, {
                 name: file.name,
-                url: file.url,
+                url: file.ufsUrl,
                 ufsUrl: file.ufsUrl,
                 size: file.size,
                 contentType: file.type ?? "audio/*",
