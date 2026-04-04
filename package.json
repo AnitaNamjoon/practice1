@@ -10,6 +10,7 @@
     "lint:fix": "eslint --fix"
   },
   "dependencies": {
+    "@ai-sdk/google": "^3.0.58",
     "@uploadthing/react": "^7.3.3",
     "axios": "^1.13.5",
     "better-auth": "^1.4.18",
