@@ -170,16 +170,24 @@ export default function TranscriptionPage() {
                     </div>
                 )}
 
-                {/* Transcription result */}
-                {transcription && (
-                    <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8">
-                        <div className="mb-6 border-b border-gray-100 pb-4">
-                            <h1 className="text-2xl font-bold text-gray-800">Transcription</h1>
-                            <p className="text-xs text-gray-400 mt-1">
-                                Detected: {LANGUAGES.find((l) => l.code === language)?.label}
-                                {uploadedFile && <> &nbsp;·&nbsp; {uploadedFile.name}</>}
-                            </p>
-                        </div>
+                        {/* Transcription result */}
+                        {transcription && (
+                            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8">
+                                <div className="mb-6 border-b border-gray-100 pb-4 flex items-center justify-between">
+                                    <div>
+                                        <h1 className="text-2xl font-bold text-gray-800">Transcription</h1>
+                                        <p className="text-xs text-gray-400 mt-1">
+                                            Detected: {LANGUAGES.find((l) => l.code === language)?.label}
+                                            {uploadedFile && <> &nbsp;·&nbsp; {uploadedFile.name}</>}
+                                        </p>
+                                    </div>
+                                    <Link
+                                        href="/ai"
+                                        className="inline-flex items-center px-4 py-2 text-sm font-medium rounded-md text-white bg-green-600 hover:bg-green-700"
+                                    >
+                                        Analyze Sentiment →
+                                    </Link>
+                                </div>
 
                         <div className="space-y-5">
                             {utterances.map((utterance, i) => {
