@@ -5,7 +5,7 @@ import { ConvexClientProvider } from "@/providers/ConvexClientProvider";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
 export const metadata: Metadata = {
-  title: "Voice – Conversation Intelligence",
+  title: "InsightVoice – Conversation Intelligence",
   description: "AI-powered conversation intelligence dashboard",
 };
 

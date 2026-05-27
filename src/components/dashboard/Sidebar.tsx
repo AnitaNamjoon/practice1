@@ -6,7 +6,6 @@ import {
     Mic,
     Upload,
     SmilePlus,
-    BrainCircuit,
     ChevronRight,
     LogOut,
     X,
@@ -41,7 +40,6 @@ const navGroups: NavGroup[] = [
         label: "ANALYTICS",
         items: [
             { icon: SmilePlus, label: "Sentiment", href: "#sentiment" },
-            { icon: BrainCircuit, label: "Agent Insights", href: "#insights" },
         ],
     },
 ];
@@ -84,8 +82,8 @@ export default function Sidebar({ activeNav, onNavChange, isOpen, onClose }: Sid
                     <div className="w-7 h-7 rounded-md bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center flex-shrink-0">
                         <Mic className="w-3.5 h-3.5 text-emerald-400" />
                     </div>
-                    <div className="text-white font-bold tracking-wide text-base leading-tight">
-                        Voice
+                    <div className="text-white font-bold tracking-wide text-base leading-tight whitespace-nowrap">
+                        InsightVoice
                     </div>
                 </button>
 

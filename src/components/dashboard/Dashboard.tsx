@@ -19,7 +19,6 @@ type NavLabel =
     | "Upload"
     | "Sentiment"
     | "Compliance"
-    | "Agent Insights"
     | "Settings";
 
 export default function Dashboard() {
@@ -158,18 +157,6 @@ export default function Dashboard() {
                     </div>
                 );
 
-            case "Agent Insights":
-                return (
-                    <div className="p-6 flex flex-col items-center justify-center min-h-[60vh] gap-4 text-center">
-                        <div className="w-14 h-14 rounded-2xl bg-blue-100 dark:bg-blue-500/15 border border-blue-200 dark:border-blue-500/25 flex items-center justify-center">
-                            <span className="text-2xl">🧠</span>
-                        </div>
-                        <h2 className="text-lg font-bold text-slate-800 dark:text-white">Agent Insights</h2>
-                        <p className="text-sm text-slate-500 dark:text-white/40 max-w-md">
-                            Per-agent performance insights are derived from analyzed recordings. Complete the upload → transcription → AI analysis pipeline to unlock this view.
-                        </p>
-                    </div>
-                );
 
             case "Settings":
                 return (
